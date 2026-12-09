@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Guía rápida Muse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #f4f3fa;
+        --bg-soft: #eceaf6;
+        --surface: #ffffff;
+        --surface-2: #f8f7fd;
+        --ink: #1b1830;
+        --ink-soft: #55506e;
+        --ink-faint: #837d9c;
+        --line: #ddd9ee;
+        --violet: #6c4cf1;
+        --violet-deep: #4b2fc4;
+        --violet-ink: #35217d;
+        --violet-soft: #ede9ff;
+        --teal: #0d9488;
+        --teal-soft: #d9f2ee;
+        --amber: #b45309;
+        --amber-soft: #fdf0d9;
+        --hero-bg: #1e1840;
+        --hero-ink: #f4f2ff;
+        --hero-soft: #c9c2ee;
+        --code-bg: #ffffff;
+        --shadow: 0 10px 30px rgba(35, 24, 105, .10);
+        --radius: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #100e1a;
+          --bg-soft: #17142a;
+          --surface: #1c1930;
+          --surface-2: #221e3a;
+          --ink: #f1eefc;
+          --ink-soft: #bdb6d9;
+          --ink-faint: #948cc0;
+          --line: #332d55;
+          --violet: #9d86ff;
+          --violet-deep: #b7a6ff;
+          --violet-ink: #d9d0ff;
+          --violet-soft: #2c2560;
+          --teal: #3ec9b8;
+          --teal-soft: #143c38;
+          --amber: #f2b15c;
+          --amber-soft: #3d2c10;
+          --hero-bg: #171233;
+          --hero-ink: #f4f2ff;
+          --hero-soft: #c9c2ee;
+          --code-bg: #241d4d;
+          --shadow: 0 10px 30px rgba(0,0,0,.35);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        font-size: 17px;
+      }
+      img, svg { max-width: 100%; }
+      a { color: var(--violet-deep); }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--hero-bg);
+        color: var(--hero-ink);
+        padding: 44px 0 40px;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 6vw, 3.3rem);
+        line-height: 1.05;
+        margin: 0 0 14px;
+        font-weight: 800;
+        letter-spacing: -.01em;
+        max-width: 16ch;
+      }
+      .hero h1 .hl { color: #a78bfa; }
+      .hero p.lead {
+        font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+        color: var(--hero-soft);
+        max-width: 56ch;
+        margin: 0 0 26px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr .85fr;
+        gap: 28px;
+        align-items: start;
+      }
+      @media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } }
+      .hero-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .hero-points li {
+        display: flex; gap: 12px; align-items: flex-start;
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 14px;
+        padding: 13px 15px;
+        font-size: 1rem;
+      }
+      .hero-points .n {
+        flex: 0 0 auto;
+        width: 30px; height: 30px; border-radius: 50%;
+        background: #a78bfa; color: #1e1840;
+        display: grid; place-items: center;
+        font-weight: 800; font-size: .95rem;
+      }
+      .hero-points strong { color: #fff; }
+
+      /* ---------- Code card ---------- */
+      .code-card {
+        background: var(--code-bg);
+        color: var(--ink);
+        border-radius: var(--radius);
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+      .code-card h2 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 700; }
+      .code-card p { margin: 0 0 16px; color: var(--ink-soft); font-size: .97rem; }
+      .code-box {
+        display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap;
+      }
+      .code-value {
+        flex: 1 1 200px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: clamp(1.9rem, 7vw, 2.5rem);
+        font-weight: 700;
+        letter-spacing: .22em;
+        text-align: center;
+        background: var(--violet-soft);
+        color: var(--violet-ink);
+        border: 2px dashed var(--violet);
+        border-radius: 14px;
+        padding: 12px 8px 12px calc(8px + .22em);
+        user-select: all;
+      }
+      .copy-btn {
+        appearance: none; border: 0; cursor: pointer;
+        background: var(--violet); color: #fff;
+        font-family: inherit; font-weight: 700; font-size: 1rem;
+        border-radius: 14px; padding: 12px 22px; min-height: 52px;
+        display: inline-flex; align-items: center; gap: 8px;
+      }
+      .copy-btn:active { transform: translateY(1px); }
+      .copy-btn.copied { background: var(--teal); }
+      .code-note {
+        margin-top: 14px; font-size: .92rem; color: var(--ink-soft);
+        display: flex; gap: 8px; align-items: flex-start;
+      }
+      .code-note svg { flex: 0 0 auto; margin-top: 2px; }
+
+      /* ---------- Quick nav ---------- */
+      .quicknav {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .quicknav .wrap { display: flex; gap: 8px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+      .quicknav a {
+        text-decoration: none; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: .95rem;
+        display: inline-flex; align-items: center; min-height: 38px;
+      }
+      .quicknav a:hover { border-color: var(--violet); color: var(--violet-deep); }
+
+      /* ---------- Sections ---------- */
+      section { padding: 42px 0 6px; }
+      h2.sec {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        margin: 0 0 8px; font-weight: 800; letter-spacing: -.01em;
+        display: flex; align-items: center; gap: 12px;
+      }
+      h2.sec .ico {
+        width: 44px; height: 44px; border-radius: 13px; flex: 0 0 auto;
+        background: var(--violet-soft); color: var(--violet-deep);
+        display: grid; place-items: center;
+      }
+      .sec-sub { color: var(--ink-soft); margin: 0 0 24px; max-width: 62ch; }
+
+      .before {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      }
+      .before.two { grid-template-columns: 1fr 1fr; }
+      @media (max-width: 700px) { .before, .before.two { grid-template-columns: 1fr; } }
+      .before .item {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px;
+        display: flex; gap: 13px; align-items: flex-start;
+      }
+      .before .item .bi {
+        width: 40px; height: 40px; border-radius: 11px; flex: 0 0 auto;
+        background: var(--teal-soft); color: var(--teal);
+        display: grid; place-items: center;
+      }
+      .before .item strong { display: block; margin-bottom: 2px; }
+      .before .item span { color: var(--ink-soft); font-size: .95rem; }
+
+      /* ---------- Tabs ---------- */
+      .tabs { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+      .tab-btn {
+        appearance: none; cursor: pointer; font-family: inherit;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 11px 22px; font-weight: 700; font-size: 1rem;
+        min-height: 48px; display: inline-flex; align-items: center; gap: 9px;
+      }
+      .tab-btn[aria-selected="true"] { background: var(--violet); border-color: var(--violet); color: #fff; }
+      .tab-panel[hidden] { display: none; }
+
+      /* ---------- Steps ---------- */
+      .steps-layout { display: grid; grid-template-columns: 1fr 320px; gap: 30px; align-items: start; }
+      @media (max-width: 820px) { .steps-layout { grid-template-columns: 1fr; } }
+      ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 14px; }
+      ol.steps > li {
+        counter-increment: step;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px 18px 18px 66px;
+        position: relative;
+      }
+      ol.steps > li::before {
+        content: counter(step);
+        position: absolute; left: 16px; top: 16px;
+        width: 36px; height: 36px; border-radius: 50%;
+        background: var(--violet); color: #fff;
+        display: grid; place-items: center; font-weight: 800; font-size: 1.05rem;
+      }
+      ol.steps h3 { margin: 2px 0 5px; font-size: 1.12rem; font-weight: 700; }
+      ol.steps p { margin: 0; color: var(--ink-soft); font-size: .99rem; }
+      ol.steps p + p { margin-top: 7px; }
+      ol.steps .tag {
+        display: inline-block; margin-top: 10px;
+        background: var(--amber-soft); color: var(--amber);
+        font-weight: 700; font-size: .85rem;
+        border-radius: 8px; padding: 4px 10px;
+      }
+      ol.steps .tag.teal { background: var(--teal-soft); color: var(--teal); }
+      ol.steps code {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        background: var(--violet-soft); color: var(--violet-ink);
+        border-radius: 6px; padding: 1px 7px; font-size: .92em; font-weight: 700;
+      }
+
+      /* ---------- Phone mock ---------- */
+      .mock-col { position: sticky; top: 76px; }
+      @media (max-width: 820px) { .mock-col { position: static; margin: 0 auto; } }
+      .phone {
+        width: 272px; margin: 0 auto;
+        background: #14121f; border-radius: 40px; padding: 11px;
+        box-shadow: var(--shadow);
+      }
+      .phone-screen {
+        background: #fbfaff; color: #221d3d; border-radius: 30px;
+        overflow: hidden; padding: 16px 15px 18px;
+        font-size: 13px; line-height: 1.4;
+      }
+      .phone-screen .notch {
+        width: 76px; height: 6px; border-radius: 3px; background: #d8d3ee; margin: 0 auto 14px;
+      }
+      .phone-screen .app-title { font-weight: 800; font-size: 16px; margin-bottom: 2px; }
+      .phone-screen .app-sub { color: #6d6790; margin-bottom: 13px; }
+      .field {
+        border: 1.5px solid #ddd8f2; border-radius: 11px;
+        padding: 9px 11px; margin-bottom: 9px; color: #8a84ad; background: #fff;
+      }
+      .field b { color: #221d3d; font-weight: 600; }
+      .field.code-field {
+        border: 2.5px solid #6c4cf1; background: #f1edff; color: #35217d;
+        font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700;
+        letter-spacing: .18em; font-size: 15px; text-align: center; position: relative;
+      }
+      .mock-btn {
+        background: #6c4cf1; color: #fff; text-align: center; font-weight: 700;
+        border-radius: 11px; padding: 10px; margin-top: 4px;
+      }
+      .mock-caption {
+        text-align: center; color: var(--ink-soft); font-size: .92rem; margin-top: 12px;
+      }
+      .mock-caption strong { color: var(--violet-deep); }
+
+      /* ---------- Browser mock ---------- */
+      .browser {
+        background: #14121f; border-radius: 18px; padding: 10px;
+        box-shadow: var(--shadow); max-width: 560px;
+      }
+      .browser-bar { display: flex; align-items: center; gap: 7px; padding: 3px 6px 10px; }
+      .browser-bar .dot { width: 11px; height: 11px; border-radius: 50%; }
+      .browser-url {
+        flex: 1; background: #2a2547; color: #cfc9f2; border-radius: 8px;
+        font-size: 12.5px; padding: 6px 12px; margin-left: 6px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .browser-screen { background: #fbfaff; color: #221d3d; border-radius: 10px; padding: 20px; font-size: 13.5px; }
+      .browser-screen .app-title { font-weight: 800; font-size: 17px; margin-bottom: 3px; }
+      .browser-screen .app-sub { color: #6d6790; margin-bottom: 14px; }
+
+      /* ---------- Prompts ---------- */
+      .prompts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 700px) { .prompts { grid-template-columns: 1fr; } }
+      .prompt-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px;
+        display: flex; flex-direction: column; gap: 12px;
+      }
+      .prompt-card .p-ico {
+        width: 40px; height: 40px; border-radius: 11px;
+        background: var(--violet-soft); color: var(--violet-deep);
+        display: grid; place-items: center;
+      }
+      .prompt-card h3 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+      .prompt-card blockquote {
+        margin: 0; background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 12px; padding: 12px 14px; color: var(--ink-soft);
+        font-size: .97rem; flex: 1;
+      }
+      .prompt-copy {
+        align-self: flex-start; appearance: none; cursor: pointer;
+        border: 1.5px solid var(--violet); background: transparent; color: var(--violet-deep);
+        font-family: inherit; font-weight: 700; font-size: .92rem;
+        border-radius: 10px; padding: 8px 16px; min-height: 40px;
+      }
+      .prompt-copy.copied { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+      /* ---------- FAQ ---------- */
+      details.faq {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 16px; margin-bottom: 11px; overflow: hidden;
+      }
+      details.faq summary {
+        cursor: pointer; font-weight: 700; padding: 16px 18px; min-height: 52px;
+        display: flex; align-items: center; list-style: none;
+      }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; margin-left: auto; font-size: 1.4rem; color: var(--violet); font-weight: 600; padding-left: 12px; }
+      details.faq[open ] summary::after { content: "–"; }
+      details.faq .faq-body { padding: 0 18px 17px; color: var(--ink-soft); }
+      details.faq .faq-body p { margin: 0 0 8px; }
+      details.faq .faq-body p:last-child { margin-bottom: 0; }
+      details.faq code {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        background: var(--violet-soft); color: var(--violet-ink);
+        border-radius: 6px; padding: 1px 7px; font-size: .92em; font-weight: 700;
+      }
+
+      /* ---------- Final checklist ---------- */
+      .final {
+        background: var(--hero-bg); color: var(--hero-ink);
+        border-radius: 24px; padding: 28px; margin: 14px 0 50px;
+      }
+      .final h2 { margin: 0 0 6px; font-size: 1.45rem; font-weight: 800; }
+      .final > p { color: var(--hero-soft); margin: 0 0 18px; }
+      .final ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+      .final li { display: flex; gap: 12px; align-items: flex-start; font-size: 1.02rem; }
+      .final .check {
+        flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px;
+        background: #0d9488; color: #fff; display: grid; place-items: center; margin-top: 1px;
+      }
+      .final .code-inline {
+        font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700;
+        background: rgba(255,255,255,.13); border-radius: 6px; padding: 0 8px; letter-spacing: .14em;
+      }
+      footer { color: var(--ink-faint); font-size: .9rem; text-align: center; padding: 0 20px 34px; }
+
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ HERO + CODE ============ -->
+    <header class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <h1>Hola 👋 Tu guía rápida para empezar con <span class="hl">Muse</span></h1>
+            <p class="lead">Diego te ha invitado a probar Muse, su asistente personal con inteligencia artificial. Instalarlo lleva unos 5 minutos, y si entras con su código de invitación, <strong style="color:#fff">los dos ganáis tokens extra</strong> para usarlo.</p>
+            <ul class="hero-points">
+              <li><span class="n">1</span><span><strong>Descarga la app</strong> en tu móvil (o entra desde el ordenador).</span></li>
+              <li><span class="n">2</span><span><strong>Crea tu cuenta</strong> con tu propio correo electrónico.</span></li>
+              <li><span class="n">3</span><span><strong>Pega el código de Diego</strong> cuando te lo pida — está justo aquí al lado.</span></li>
+            </ul>
+          </div>
+
+          <div class="code-card" id="codigo">
+            <h2>⭐ Código de invitación de Diego</h2>
+            <p>Cópialo y pégalo tal cual durante el registro, sin espacios. Con este código, tú y Diego recibís tokens extra.</p>
+            <div class="code-box">
+              <div class="code-value" id="codeValue" aria-label="Código de invitación: F G L 3 M Z">FGL3MZ</div>
+              <button class="copy-btn" id="copyCodeBtn" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copiar código</span>
+              </button>
+            </div>
+            <div class="code-note">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg>
+              <span>Importante: el código se pone <strong>al crear la cuenta</strong>. Si terminas el registro sin ponerlo, ya no contará. Más abajo verás exactamente en qué pantalla va.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="quicknav" aria-label="Ir a una sección">
+      <div class="wrap">
+        <a href="#antes">Antes de empezar</a>
+        <a href="#instalar">Instalar</a>
+        <a href="#primeros-pasos">Primeros pasos</a>
+        <a href="#dudas">Dudas frecuentes</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+
+      <!-- ============ BEFORE ============ -->
+      <section id="antes">
+        <h2 class="sec"><span class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>Antes de empezar</h2>
+        <p class="sec-sub">Solo necesitas tres cosas. Muse ya está disponible en España, así que lo encontrarás sin problema en tu tienda de aplicaciones.</p>
+        <div class="before">
+          <div class="item">
+            <span class="bi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+            <div><strong>Tu correo electrónico</strong><span>El tuyo propio, no el de Diego. Tu cuenta y tus conversaciones serán solo tuyas.</span></div>
+          </div>
+          <div class="item">
+            <span class="bi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg></span>
+            <div><strong>Conexión a internet</strong><span>Wifi o datos móviles, para descargar la app y recibir el correo de confirmación.</span></div>
+          </div>
+          <div class="item">
+            <span class="bi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+            <div><strong>Unos 5 minutos</strong><span>Entre descargar, registrarte y poner el código. Sin prisa: puedes seguir esta guía paso a paso.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ INSTALL ============ -->
+      <section id="instalar">
+        <h2 class="sec"><span class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></span>Instalar Muse, paso a paso</h2>
+        <p class="sec-sub">Elige dónde quieres hacerlo. El proceso es casi idéntico en el móvil y en el ordenador, y el código va en el mismo sitio en los dos.</p>
+
+        <div class="tabs" role="tablist" aria-label="Elige dispositivo">
+          <button class="tab-btn" type="button" role="tab" id="tab-movil" aria-selected="true" aria-controls="panel-movil">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>
+            En el móvil
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-pc" aria-selected="false" aria-controls="panel-pc">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            En el ordenador
+          </button>
+        </div>
+
+        <!-- ===== MOBILE PANEL ===== -->
+        <div class="tab-panel" id="panel-movil" role="tabpanel" aria-labelledby="tab-movil">
+          <div class="steps-layout">
+            <ol class="steps">
+              <li>
+                <h3>Descarga la app «Muse»</h3>
+                <p>Si tienes iPhone, abre la <b>App Store</b>. Si tienes Android, abre <b>Google Play</b>. Busca <b>«Muse»</b>, comprueba que es la app oficial y pulsa <b>Obtener</b> o <b>Instalar</b>.</p>
+                <span class="tag teal">Es gratis descargar y empezar</span>
+              </li>
+              <li>
+                <h3>Ábrela y pulsa «Crear cuenta»</h3>
+                <p>Al abrirla por primera vez te dará la bienvenida y te ofrecerá iniciar sesión o crear una cuenta nueva. Elige <b>crear cuenta</b>: es ahí donde entra el código de Diego.</p>
+              </li>
+              <li>
+                <h3>Escribe tu correo y tu nombre</h3>
+                <p>Te pedirá un <b>correo electrónico</b> y una <b>contraseña</b> (o entrar con tu cuenta de Google o Apple, si te lo ofrece). Usa tu correo de siempre: ahí te llegará un mensaje de confirmación.</p>
+                <p>Abre ese correo y pulsa el enlace o escribe el <b>código de verificación</b> que te envíen. Si no lo ves, mira en la carpeta de spam o correo no deseado.</p>
+              </li>
+              <li>
+                <h3>⭐ Pega el código de invitación: <code>FGL3MZ</code></h3>
+                <p>Durante el registro aparece una pantalla que pregunta si tienes un <b>código de invitación o de referido</b>. Ahí pegas <code>FGL3MZ</code>, tal cual, sin espacios, y continúas.</p>
+                <p>Fíjate en la ilustración de la derecha: ese es el campo. Es el paso clave para que los dos recibáis los tokens.</p>
+                <span class="tag">No te saltes esta pantalla</span>
+              </li>
+              <li>
+                <h3>Los permisos: sin miedo</h3>
+                <p>Es posible que la app te pida permiso para enviarte <b>notificaciones</b> y para usar el <b>micrófono</b> (para hablarle en vez de escribir) o acceder a tus <b>fotos</b> (para que puedas enviarle imágenes). Puedes aceptar los que quieras y cambiarlos luego en los ajustes del móvil. Ninguno es obligatorio para registrarte.</p>
+              </li>
+              <li>
+                <h3>¡Ya estás dentro! 🎉</h3>
+                <p>Verás una pantalla de chat vacía, lista para tu primera conversación. En la siguiente sección tienes ideas listas para copiar y probar.</p>
+              </li>
+            </ol>
+
+            <div class="mock-col" aria-hidden="true">
+              <div class="phone">
+                <div class="phone-screen">
+                  <div class="notch"></div>
+                  <div class="app-title">Crea tu cuenta</div>
+                  <div class="app-sub">Ya casi está…</div>
+                  <div class="field">Nombre&nbsp; <b>Tu nombre</b></div>
+                  <div class="field">Correo&nbsp; <b>tucorreo@ejemplo.es</b></div>
+                  <div class="app-sub" style="margin:12px 0 6px;font-weight:700;color:#35217d">¿Tienes un código de invitación?</div>
+                  <div class="field code-field">FGL3MZ</div>
+                  <div class="mock-btn">Continuar</div>
+                </div>
+              </div>
+              <p class="mock-caption">Así es la pantalla del código:<br><strong>el código va en el campo morado</strong>,<br>antes de pulsar «Continuar».</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== PC PANEL ===== -->
+        <div class="tab-panel" id="panel-pc" role="tabpanel" aria-labelledby="tab-pc" hidden>
+          <div class="steps-layout">
+            <ol class="steps">
+              <li>
+                <h3>Abre la web de Muse en tu navegador</h3>
+                <p>En tu ordenador, abre Chrome, Safari, Edge o el navegador que uses y entra en la <b>página oficial de Muse</b>. También puedes llegar desde el mismo enlace con el que te llegó esta guía.</p>
+              </li>
+              <li>
+                <h3>Pulsa «Crear cuenta»</h3>
+                <p>En la página verás las opciones de iniciar sesión o registrarte. Elige <b>crear una cuenta nueva</b>: el registro en el ordenador pide exactamente lo mismo que en el móvil.</p>
+              </li>
+              <li>
+                <h3>Escribe tu correo y confírmalo</h3>
+                <p>Introduce tu <b>correo electrónico</b> y una <b>contraseña</b> (o entra con Google o Apple, si aparece la opción). Te llegará un correo de confirmación: ábrelo y pulsa el enlace o escribe el <b>código de verificación</b>.</p>
+              </li>
+              <li>
+                <h3>⭐ Pega el código de invitación: <code>FGL3MZ</code></h3>
+                <p>Igual que en el móvil: durante el registro aparece el campo de <b>código de invitación o de referido</b>. Pega <code>FGL3MZ</code> sin espacios y continúa. En la ilustración verás dónde queda.</p>
+                <span class="tag">El mismo código sirve en móvil y en ordenador</span>
+              </li>
+              <li>
+                <h3>Usa la misma cuenta en todas partes</h3>
+                <p>Con ese correo y contraseña podrás entrar también en la app del móvil, y viceversa: lo que hables en un sitio lo verás en el otro. Solo necesitas registrarte <b>una vez</b>.</p>
+                <span class="tag teal">Un registro, dos pantallas</span>
+              </li>
+            </ol>
+
+            <div class="mock-col" aria-hidden="true">
+              <div class="browser">
+                <div class="browser-bar">
+                  <span class="dot" style="background:#f26d6d"></span>
+                  <span class="dot" style="background:#f5bf4f"></span>
+                  <span class="dot" style="background:#4fc38a"></span>
+                  <span class="browser-url">Muse — crear cuenta</span>
+                </div>
+                <div class="browser-screen">
+                  <div class="app-title">Crea tu cuenta</div>
+                  <div class="app-sub">Ya casi está…</div>
+                  <div class="field">Correo&nbsp; <b>tucorreo@ejemplo.es</b></div>
+                  <div class="app-sub" style="margin:12px 0 6px;font-weight:700;color:#35217d">¿Tienes un código de invitación?</div>
+                  <div class="field code-field">FGL3MZ</div>
+                  <div class="mock-btn">Continuar</div>
+                </div>
+              </div>
+              <p class="mock-caption">En el ordenador es el mismo paso:<br><strong>el código va en el campo morado</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FIRST STEPS ============ -->
+      <section id="primeros-pasos">
+        <h2 class="sec"><span class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>Tu primera conversación</h2>
+        <p class="sec-sub">Muse funciona como un chat: le escribes (o le hablas con el botón del micrófono 🎤) en lenguaje normal, como a una persona, y te responde. No hay comandos raros que aprender. Para romper el hielo, copia cualquiera de estas frases y pégala en el chat:</p>
+
+        <div class="prompts">
+          <div class="prompt-card">
+            <span class="p-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>
+            <h3>Preséntate</h3>
+            <blockquote data-prompt>Hola, soy nueva aquí. Cuéntame qué puedes hacer por mí en el día a día, con ejemplos sencillos.</blockquote>
+            <button class="prompt-copy" type="button">Copiar frase</button>
+          </div>
+          <div class="prompt-card">
+            <span class="p-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.4-4.4a1.5 1.5 0 0 0-2.1 0L6 19"/></svg></span>
+            <h3>Prueba con una foto</h3>
+            <blockquote data-prompt>Te voy a enviar una foto. Dime qué ves en ella y ayúdame a mejorarla.</blockquote>
+            <button class="prompt-copy" type="button">Copiar frase</button>
+          </div>
+          <div class="prompt-card">
+            <span class="p-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+            <h3>Que te explique algo</h3>
+            <blockquote data-prompt>Explícame cualquier tema como si tuviera 12 años, con un ejemplo de la vida real. Empieza preguntándome qué quiero aprender.</blockquote>
+            <button class="prompt-copy" type="button">Copiar frase</button>
+          </div>
+          <div class="prompt-card">
+            <span class="p-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6l.01 0M3.5 12l.01 0M3.5 18l.01 0" stroke-width="3"/></svg></span>
+            <h3>Organiza tu día</h3>
+            <blockquote data-prompt>Ayúdame a organizar mi semana: te voy a decir mis tareas y tú me haces un plan sencillo, día por día.</blockquote>
+            <button class="prompt-copy" type="button">Copiar frase</button>
+          </div>
+        </div>
+
+        <div class="before two" style="margin-top:14px;">
+          <div class="item">
+            <span class="bi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></span>
+            <div><strong>También puedes hablarle</strong><span>Pulsa el micrófono en el chat y dicta tu mensaje. Ideal si escribir te da pereza o vas caminando.</span></div>
+          </div>
+          <div class="item">
+            <span class="bi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></span>
+            <div><strong>Envíale fotos y archivos</strong><span>Con el botón de adjuntar puedes mandarle fotos, documentos o capturas y pedirle que te los explique, resuma o transforme.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section id="dudas">
+        <h2 class="sec"><span class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01" stroke-width="3"/></svg></span>Dudas frecuentes</h2>
+        <p class="sec-sub">Lo que suele pasar la primera vez, resuelto en un momento.</p>
+
+        <details class="faq">
+          <summary>No me aparece la pantalla del código 😟</summary>
+          <div class="faq-body">
+            <p>Sigue avanzando en el registro con calma: la pregunta por el código de invitación o de referido aparece <b>durante</b> el proceso de crear la cuenta, no al abrir la app. Suele estar junto a los datos de registro o justo antes de terminar.</p>
+            <p>Si ya terminaste el registro sin verla, abre tu perfil o los ajustes de la app y busca un apartado de <b>invitaciones</b> o <b>referidos</b>: en algunos casos el código se puede introducir también desde ahí.</p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>Me dice que el código no es válido</summary>
+          <div class="faq-body">
+            <p>Comprueba que lo has escrito tal cual: <code>FGL3MZ</code> — todo en mayúsculas, sin espacios al principio ni al final. Lo más fácil es volver arriba y pulsar el botón <b>«Copiar código»</b> para pegarlo sin errores de tecleo.</p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>No me llega el correo de confirmación</summary>
+          <div class="faq-body">
+            <p>Espera un par de minutos y revisa las carpetas de <b>spam</b>, <b>correo no deseado</b> o <b>promociones</b>. Si sigue sin llegar, usa la opción de <b>reenviar</b> en la pantalla de registro y comprueba que escribiste bien tu dirección de correo.</p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>¿Tengo que pagar algo?</summary>
+          <div class="faq-body">
+            <p>No para empezar: puedes crear la cuenta y usar Muse sin pagar. Existen planes de pago opcionales para quien lo usa muchísimo, pero no los necesitas para registrarte ni para que cuente el código de invitación.</p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>¿Qué son los tokens que ganamos los dos?</summary>
+          <div class="faq-body">
+            <p>Los tokens son como el «saldo» que Muse usa cada vez que conversa contigo o hace una tarea. Al registrarte con el código <code>FGL3MZ</code>, tanto tú como Diego recibís tokens extra de bienvenida: tú empiezas con más margen para usarlo y Diego también gana por haberte invitado. 🎁</p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>Ya me registré en el móvil, ¿tengo que hacerlo otra vez en el ordenador?</summary>
+          <div class="faq-body">
+            <p>No. Tu cuenta es la misma: en el ordenador simplemente <b>inicia sesión</b> con el mismo correo y contraseña, y encontrarás tus conversaciones. El código solo se introduce una vez, al crear la cuenta.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- ============ FINAL ============ -->
+      <div class="final">
+        <h2>Tu lista de comprobación ✅</h2>
+        <p>Cuando hayas hecho estas tres cosas, habrás terminado — y los tokens serán para los dos.</p>
+        <ul>
+          <li><span class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>App de Muse instalada (o cuenta creada desde el ordenador).</span></li>
+          <li><span class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Cuenta creada con tu propio correo y correo de confirmación aceptado.</span></li>
+          <li><span class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Código de invitación introducido durante el registro: <span class="code-inline">FGL3MZ</span></span></li>
+        </ul>
+      </div>
+
+    </main>
+
+    <footer>Guía preparada por Diego para que empieces con Muse en unos minutos. ¡Bienvenida! 💜</footer>
+
+    <script>
+      (function () {
+        var CODE = "FGL3MZ";
+
+        function flashCopied(btn, label) {
+          var span = btn.querySelector("span");
+          var original = span ? span.textContent : btn.textContent;
+          btn.classList.add("copied");
+          if (span) { span.textContent = "¡Copiado! ✓"; } else { btn.textContent = "¡Copiado! ✓"; }
+          setTimeout(function () {
+            btn.classList.remove("copied");
+            if (span) { span.textContent = original; } else { btn.textContent = original; }
+          }, 2200);
+        }
+
+        function copyText(text, btn) {
+          function done() { if (btn) flashCopied(btn); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        }
+
+        var codeBtn = document.getElementById("copyCodeBtn");
+        if (codeBtn) {
+          codeBtn.addEventListener("click", function () { copyText(CODE, codeBtn); });
+        }
+
+        var promptBtns = document.querySelectorAll(".prompt-card");
+        promptBtns.forEach(function (card) {
+          var quote = card.querySelector("[data-prompt]");
+          var btn = card.querySelector(".prompt-copy");
+          if (quote && btn) {
+            btn.addEventListener("click", function () { copyText(quote.textContent.trim(), btn); });
+          }
+        });
+
+        // Tabs: móvil / ordenador
+        var tabMovil = document.getElementById("tab-movil");
+        var tabPc = document.getElementById("tab-pc");
+        var panelMovil = document.getElementById("panel-movil");
+        var panelPc = document.getElementById("panel-pc");
+        function selectTab(which) {
+          var isMovil = which === "movil";
+          tabMovil.setAttribute("aria-selected", isMovil ? "true" : "false");
+          tabPc.setAttribute("aria-selected", isMovil ? "false" : "true");
+          panelMovil.hidden = !isMovil;
+          panelPc.hidden = isMovil;
+        }
+        tabMovil.addEventListener("click", function () { selectTab("movil"); });
+        tabPc.addEventListener("click", function () { selectTab("pc"); });
+      })();
+    </script>
+  </body>
+</html>
